@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Styled Dashboard</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        body {
+            background: #f3f4f6;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .sidebar {
+            width: 250px;
+            height: 100vh;
+            position: fixed;
+            left: 0;
+            top: 0;
+            background: #fff;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .sidebar a {
+            text-decoration: none;
+            color: #555;
+            font-weight: 500;
+            padding: 10px 0;
+            display: block;
+        }
+
+        .sidebar a.active,
+        .sidebar a:hover {
+            color: #6c2bd9;
+        }
+
+        .page-content {
+            margin-left: 270px;
+            padding: 20px;
+        }
+
+        @media(max-width: 768px) {
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+            }
+
+            .page-content {
+                margin-left: 0;
+            }
+        }
+
+        .chart-box,
+        .stats-card,
+        .orders-table,
+        .donut-box {
+            background: #fff;
+            border-radius: 16px;
+            padding: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="sidebar border-end">
+        <h4 class="mb-4">carooa</h4>
+        <a class="active btn rounded-4" href="#"><i class="bi bi-speedometer2 me-2"></i>Dashboard</a>
+        <a href="#"><i class="bi bi-box-seam me-2"></i>Product Management</a>
+        <a href="#"><i class="bi bi-bag-check me-2"></i>Order Management</a>
+        <a href="#"><i class="bi bi-arrow-counterclockwise me-2"></i>Returns & Refunds</a>
+        <a href="#"><i class="bi bi-clipboard-data me-2"></i>Inventory Management</a>
+        <a href="#"><i class="bi bi-credit-card me-2"></i>Payments & Earnings</a>
+        <a href="#"><i class="bi bi-star-half me-2"></i>Ratings & Reviews</a>
+        <a href="#"><i class="bi bi-person-circle"></i>Profile & KYC</a>
+        <a href="#"><i class="bi bi-question-circle"></i>Support/Help</a>
+        <a href="#"><i class="bi bi-person-add"></i>Account Settings</a>
+        <a href="#"><i class="bi bi-box-arrow-right"></i>Logout</a>
+    </div>
+
+    <div class="page-content">
+        <div class="d-flex justify-content-between align-items-center mb-4 p-3 bg-white rounded-4">
+            <h3>Dashboard</h3>
+            <div><strong><i class="bi bi-envelope-paper-heart-fill"></i>Sandra</strong></div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="stats-card text-center">
+                    <h6><i class="bi bi-tags-fill"></i>Total Sales</h6>
+                    <h2>92.6k</h2>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="stats-card text-center">
+                    <h6><i class="bi bi-briefcase"></i>Total Products</h6>
+                    <h2>9</h2>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="stats-card text-center">
+                    <h6><i class="bi bi-coin"></i>Total Profit</h6>
+                    <h2>92.6k</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-4 g-4">
+            <div class="col-lg-8">
+                <div class="chart-box">
+                    <h5 class="mb-3">Sales Trends</h5>
+                    <h5 class="mb-3"><strong><i class="bi bi-currency-rupee"></i>92,582</strong></h5>
+                    <canvas id="lineChart"></canvas>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="chart-box mb-4">
+                    <h6><i class="bi bi-bar-chart-line"></i>Monthly Orders</h6>
+                    <p class="display-6">17</p>
+                </div>
+
+                <div class="chart-box">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <h6>Top Products (2025-10)</h6>
+
+                        <div class="dropdown">
+                            <button class="btn btn-sm btn-light dropdown-toggle" type="button" id="monthDropdown"
+                                data-bs-toggle="dropdown" aria-expanded="false">
+                                oct 2025
+                            </button>
+                            <ul class="dropdown-menu" aria-labelledby="monthDropdown">
+                                <li><a class="dropdown-item" href="#">September 2025</a></li>
+                                <li><a class="dropdown-item" href="#">August 2025</a></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <canvas id="barChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-4 g-4">
+            <div class="col-lg-4">
+                <div class="donut-box">
+                    <canvas id="donutChart"></canvas>
+                    <h4 class="mt-3">9 Total Products</h4>
+                </div>
+            </div>
+
+            <div class="col-lg-8">
+                <div class="orders-table">
+                    <h5>Recent Orders</h5>
+                    <table class="table mt-3">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Total</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>7</td>
+                                <td>10/6/2025</td>
+                                <td class="text-danger">cancelled</td>
+                                <td>$295</td>
+                            </tr>
+                            <tr>
+                                <td>8</td>
+                                <td>10/6/2025</td>
+                                <td class="text-danger">cancelled</td>
+                                <td>$219</td>
+                            </tr>
+                            <tr>
+                                <td>9</td>
+                                <td>10/6/2025</td>
+                                <td class="text-success">confirmed</td>
+                                <td>$295</td>
+                            </tr>
+                            <tr>
+                                <td>10</td>
+                                <td>10/6/2025</td>
+                                <td class="text-success">confirmed</td>
+                                <td>$295</td>
+                            </tr>
+                            <tr>
+                                <td>11</td>
+                                <td>10/7/2025</td>
+                                <td class="text-success">confirmed</td>
+                                <td>$6685.88</td>
+                            </tr>
+                            <tr>
+                                <td>12</td>
+                                <td>10/7/2025</td>
+                                <td class="text-success">confirmed</td>
+                                <td>$6685.88</td>
+                            </tr>
+                            <tr>
+                                <td>13</td>
+                                <td>10/7/2025</td>
+                                <td class="text-danger">cancelled</td>
+                                <td>$236</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        new Chart(document.getElementById('lineChart'), {
+            type: 'line',
+            data: { labels: ['2025-04', '2025-05', '2025-06', '2025-10'], datasets: [{ label: 'Sales', data: [5000, 15000, 20000, 92582], borderWidth: 3 }] }
+        });
+
+        new Chart(document.getElementById('barChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Premium Leather', 'Chrome Mix', 'Leather II', 'Wheel'],
+                datasets: [{
+                    label: 'Orders',
+                    data: [12, 6, 5, 4],
+                    backgroundColor: [
+                        'rgba(108, 43, 217, 0.7)'
+                    ]
+                }]
+            },
+            options: {
+                scales: {
+                    y: { beginAtZero: true }
+                }
+            }
+        });
+
+        new Chart(document.getElementById('donutChart'), {
+            type: 'doughnut',
+            data: { labels: ['In Stock', 'Low Stock', 'Out'], datasets: [{ data: [6, 3, 0] }] }
+        });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
